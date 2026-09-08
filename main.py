@@ -15,9 +15,14 @@ def parse_args():
     parser.add_argument("--num_prompts_per_batch", type=int, default=32, help="Number of prompts per batch")
     parser.add_argument("--ref_model_mixup_alpha", type=float, default=0.01, help="Reference model mixup alpha")
     parser.add_argument("--output_dir", type=str, help="Output directory")
-    parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-7B-Instruct", help="Model name")
+    #Binayak 08092026 Changing the mode
+    #parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-7B-Instruct", help="Model name")
+    parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-0.5B-Instruct", help="Model name")
     parser.add_argument("--dataset_name", type=str, default="tooluse", help="Dataset name", choices=["tooluse", "science"])
     parser.add_argument("--seed", type=int, default=42, help="Seed")
+    #Binayak 08092026 added the resume from checkpoint path
+    parser.add_argument("--resume_from_checkpoint", type=str, default=None, help="Path to checkpoint to resume from")
+    return parser.parse_args()
     return parser.parse_args()
 
 def load_tooluse_dataset(seed=42) -> Dataset:
@@ -97,6 +102,7 @@ if __name__ == "__main__":
     else:
         raise ValueError(f"Invalid dataset name: {args.dataset_name}")
 
+    #Binayak 08092026 lowering the gpu memory utilization to 0.2 from 0.3 ,and save_strategy=steps
     config = DistilConfig(
         seed=args.seed,
         use_vllm = True,
@@ -117,11 +123,13 @@ if __name__ == "__main__":
         num_train_epochs = args.num_train_epochs,
         num_iterations = 1,
         num_generations = 1,
-        save_steps = 100,
+        save_strategy = "steps",
+        save_steps = 50,
+        save_total_limit = 3,
         max_grad_norm = 1,
         report_to = "wandb",
         output_dir = args.output_dir,
-        log_completions = False, # True for debugging
+        log_completions = True, # True for debugging
         sync_ref_model = True,
         ref_model_sync_steps = 1,
         ref_model_mixup_alpha = args.ref_model_mixup_alpha,
@@ -135,4 +143,6 @@ if __name__ == "__main__":
         train_dataset=dataset,
         processing_class=tokenizer,
     )
-    trainer.train()
+    #Binayak 08092026 updated to wire up the resume flag
+    #trainer.train()
+    trainer.train(resume_from_checkpoint=args.resume_from_checkpoint)
