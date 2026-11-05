@@ -66,11 +66,26 @@ def generate_responses(llm, tokenizer, prompts, max_new_tokens=2048, temperature
     return [output.outputs[0].text for output in outputs]
 
 
+# accurancy was giving 0
+# def extract_xml_answer(text: str) -> str:
+#     """Extract answer from XML-formatted text."""
+#     answer = text.split("<answer>")[-1]
+#     answer = answer.split("</answer>")[0]
+#     return answer.strip()
+
 def extract_xml_answer(text: str) -> str:
-    """Extract answer from XML-formatted text."""
-    answer = text.split("<answer>")[-1]
-    answer = answer.split("</answer>")[0]
-    return answer.strip()
+    """Extract answer - handle both XML and plain text formats."""
+    # Try XML format first
+    if "<answer>" in text and "</answer>" in text:
+        answer = text.split("<answer>")[-1]
+        answer = answer.split("</answer>")[0]
+        return answer.strip()
+
+    # Fallback: find last letter A-D in response
+    letters = re.findall(r'[A-D]', text)
+    if letters:
+        return letters[-1]
+    return ""
 
 
 def evaluate_correctness(responses, answers):

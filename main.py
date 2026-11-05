@@ -127,7 +127,7 @@ if __name__ == "__main__":
         save_steps = 50,
         save_total_limit = 3,
         max_grad_norm = 1,
-        report_to = "wandb",
+        report_to = "none",# this was originally wandb, but changed to none
         output_dir = args.output_dir,
         log_completions = True, # True for debugging
         sync_ref_model = True,
