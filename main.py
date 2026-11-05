@@ -14,10 +14,11 @@ def parse_args():
     parser.add_argument("--num_train_epochs", type=int, default=1, help="Number of training epochs")
     parser.add_argument("--num_prompts_per_batch", type=int, default=32, help="Number of prompts per batch")
     parser.add_argument("--ref_model_mixup_alpha", type=float, default=0.01, help="Reference model mixup alpha")
-    parser.add_argument("--output_dir", type=str, help="Output directory")
-    #Binayak 08092026 Changing the mode
-    #parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-7B-Instruct", help="Model name")
-    parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-0.5B-Instruct", help="Model name")
+    #Binayak 05112026 output_dir made required, otherwise HF writes checkpoints to ./trainer_output
+    parser.add_argument("--output_dir", type=str, required=True, help="Output directory")
+    #Binayak 05112026 3B branch: default model set to 3B
+    #parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-0.5B-Instruct", help="Model name")
+    parser.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-3B-Instruct", help="Model name")
     parser.add_argument("--dataset_name", type=str, default="tooluse", help="Dataset name", choices=["tooluse", "science"])
     parser.add_argument("--seed", type=int, default=42, help="Seed")
     #Binayak 08092026 added the resume from checkpoint path
@@ -108,7 +109,8 @@ if __name__ == "__main__":
         use_vllm = True,
         vllm_mode="colocate",
         vllm_tensor_parallel_size=1, 
-        vllm_gpu_memory_utilization=0.3,
+        #Binayak 05112026 3B on 48GB GPU: lowered from 0.3 to 0.2 to leave room for student + teacher + optimizer
+        vllm_gpu_memory_utilization=0.2,
         vllm_enable_sleep_mode=True, 
         learning_rate = args.learning_rate,
         warmup_ratio = 0.1,

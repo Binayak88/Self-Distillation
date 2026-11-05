@@ -72,12 +72,14 @@ def extract_actions(text):
 
 def extract_action_inputs(text):
     """Extract and merge all action inputs from model response."""
-    json_blocks = re.findall(r'Action Input:\s*({.*?})', text, re.DOTALL)
+    # json_blocks = re.findall(r'Action Input:\s*({.*?})', text, re.DOTALL)  # cut off nested JSON at the first '}'
+    decoder = json.JSONDecoder()
     combined_dict = {}
-    for block in json_blocks:
+    for match in re.finditer(r'Action Input:\s*', text):
         try:
-            parsed = json.loads(block)
-            combined_dict.update(parsed)
+            parsed, _ = decoder.raw_decode(text, match.end())
+            if isinstance(parsed, dict):
+                combined_dict.update(parsed)
         except json.JSONDecodeError:
             continue
     return combined_dict
