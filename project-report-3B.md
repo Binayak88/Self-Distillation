@@ -5,7 +5,7 @@
 Written: 2026-12-21. Updated: 2026-12-28 (SFT baseline and base-model evals added, see section 7).
 Local file only. Not committed to Git and not uploaded anywhere.
 
-Project folder: `/hdd/brijraj/Binayak/selfdistill/replicate_try_3B`
+Project folder: `<project_folder_path>`
 Base model: `Qwen/Qwen2.5-3B-Instruct`
 Method: On-Policy Self-Distillation Fine-Tuning (SDFT), TRL-based (paper: arxiv 2601.19897).
 Note: the original repo has no SFT mode (`README.md` describes SDFT only). An SFT baseline was added in `sft_main.py` and has now been run (section 7).
@@ -74,7 +74,7 @@ Run times (forgetting evals): baseline about 3 h; tool-use 10:53 to 13:35 and sc
 ## 5. How to reproduce the forgetting evals
 
 ```bash
-cd /hdd/brijraj/Binayak/selfdistill/replicate_try_3B
+cd <project_folder_path>
 source distil_env_3b/bin/activate
 export HF_ALLOW_CODE_EVAL=1 WANDB_DISABLED=true WANDB_MODE=offline HF_HUB_OFFLINE=1
 ./run_forget_rest.sh 2>&1 | tee logs/run_forget_rest.log
