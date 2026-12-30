@@ -158,7 +158,7 @@ Change vs base (percentage points; negative = forgetting):
 ### 5.9 Reproducing the forgetting evals
 
 ```bash
-cd /hdd/brijraj/Binayak/selfdistill/replicate_try_3B
+cd <project_folder_path>
 source distil_env_3b/bin/activate
 export HF_ALLOW_CODE_EVAL=1 WANDB_DISABLED=true WANDB_MODE=offline HF_HUB_OFFLINE=1
 ./run_forget_rest.sh 2>&1 | tee logs/run_forget_rest.log

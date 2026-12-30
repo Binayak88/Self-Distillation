@@ -44,7 +44,7 @@ cosine schedule with 10% warmup (as the repo), `max_new_tokens` = 1.5 x p95 of t
 ## Run commands
 
 ```bash
-cd /hdd/brijraj/Binayak/selfdistill/replicate_try_3B      # repo root on the research machine
+cd <project_folder_path>      # repo root on the research machine
 source distil_env_3b/bin/activate
 export HF_ALLOW_CODE_EVAL=1 WANDB_DISABLED=true WANDB_MODE=offline HF_HUB_OFFLINE=1
 
